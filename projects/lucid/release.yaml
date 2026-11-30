@@ -1,4 +1,4 @@
 # The image each environment runs, <image>:<tag>@sha256:<digest>. Written by deploy.yml; edit by hand
 # only to roll back (revert its commit). null: not deployed yet.
 staging: ghcr.io/kthaisociety/lucid:sha-a344e30@sha256:50d6acb0a0c5914639b024bd3ab0ca2b0ebfc9364125603bc67e88a13cfd1aca
-production: ghcr.io/kthaisociety/lucid:1.1.0@sha256:2fb56e03e0f21cc9d33b9192f71fa4f1280265e86479036cc378d0e26f6f8bbd
+production: ghcr.io/kthaisociety/lucid:1.2.0@sha256:50d6acb0a0c5914639b024bd3ab0ca2b0ebfc9364125603bc67e88a13cfd1aca
