@@ -2,7 +2,11 @@
 repo: kthaisociety/lucid
 
 defaults:
-  env: {}
+  env:
+    # Email through SES (IT-121). The IAM user lucid may send only as lucid@kthais.com.
+    AWS_REGION: eu-north-1
+    SES_SENDER: Lucid <lucid@kthais.com>
+    SES_REPLY_TO: contact@kthais.com
   secrets:
     - DATABASE_URL
     - REDIS_URL
@@ -13,6 +17,8 @@ defaults:
     - GMAIL_CLIENT_SECRET
     - FATHOM_CLIENT_ID
     - FATHOM_CLIENT_SECRET
+    - AWS_ACCESS_KEY_ID
+    - AWS_SECRET_ACCESS_KEY
   shared: []
   databases:
     postgres: {}
