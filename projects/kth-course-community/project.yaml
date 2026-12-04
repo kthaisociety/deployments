@@ -41,6 +41,10 @@ defaults:
   databases:
     postgres:
       image: pgvector/pgvector:0.8.7-pg17
+      # Production's dumps: on the 1st and 16th of each month (00:00 UTC) instead of daily, until the app
+      # launches (Linear IT-53). keep stays at its default, 30.
+      backups:
+        schedule: "0 0 1,16 * *"
 
 environments:
   # Fake seed data only: staging's database isn't backed up and can be wiped at any time.
