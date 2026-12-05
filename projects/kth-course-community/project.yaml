@@ -7,9 +7,11 @@ repo: kthaisociety/KTH-Course-Community
 # For every environment unless it says otherwise. NODE_ENV, PORT and HOSTNAME come from the Dockerfile.
 defaults:
   env:
-    # SES, for the sign-in links sent by email.
+    # SES, for the sign-in links sent by email (IT-129). The IAM user kth-course-community may send only
+    # as coursecommunity@kthais.com; the app shows it as "KTH Course Community". Nobody reads that
+    # address, so replies go to contact@.
     AWS_REGION: eu-north-1
-    SES_SENDER: contact@kthais.com
+    SES_SENDER: coursecommunity@kthais.com
     SES_REPLY_TO: contact@kthais.com
     # Apply the committed migrations before the server starts. The image does nothing to the database
     # without it, so that the old app, built from the same Dockerfile, never migrates Neon.
@@ -27,9 +29,8 @@ defaults:
     # Vercel AI Gateway: embeds each search query, and the courses at ingest. One key per environment, on
     # the KTHAIS Vercel account, each with its own budget cap.
     - AI_GATEWAY_API_KEY
-    # SES. Staging runs every commit on main and must not send real email, so its values are dummies and
-    # email sign-in fails there (a way for staging to send mail is IT-116). Production has the old app's
-    # keys, which retire with it.
+    # SES: the kth-course-community IAM user's access key in each AWS account (infrastructure's
+    # docs/aws.md). Staging's account stays in the SES sandbox, so it only mails verified team addresses.
     - AWS_ACCESS_KEY_ID
     - AWS_SECRET_ACCESS_KEY
 
