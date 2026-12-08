@@ -1,0 +1,24 @@
+# luma-service: the one KTHAIS service that talks to the Luma API. Internal only (no domain): Orbit calls it
+# through LUMA_SERVICE_URL on dokploy-network, with LUMA_SERVICE_SECRET in X-Service-Secret.
+repo: kthaisociety/luma-service
+
+# For every environment unless it says otherwise.
+defaults:
+  env:
+    GIN_MODE: release
+  # Names only. Values in OpenBao at secret/luma-service/<environment>. Staging's LUMA_API_KEY is a test
+  # calendar's, never the real one: the service writes member tags to Luma (Linear IT-87).
+  secrets:
+    - DATABASE_URL
+    - LUMA_API_KEY
+  # Values in OpenBao at secret/shared/<environment>, which every project can read.
+  shared:
+    - LUMA_SERVICE_SECRET
+  databases:
+    postgres: {}
+
+# LUMA_COMMUNITY_TIER_ID is the Community tier of each environment's calendar, so it's per environment.
+# Not added yet: the staging calendar and the production key are still being set up (IT-87).
+environments:
+  staging: {}
+  production: {}
