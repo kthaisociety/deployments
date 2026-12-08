@@ -30,6 +30,7 @@ on:
           - onboarding-service
           - pyrmit-frontend
           - pyrmit-backend
+          - agneta
       environment:
         description: Environment.
         required: true

@@ -1,0 +1,32 @@
+# agneta: collects what KTHAIS Advisors know. An MCP server: Claude signs in, runs an interview and submits
+# the report to /mcp, which validates it and stores it in Postgres.
+repo: kthaisociety/agneta
+
+# For every environment unless it says otherwise.
+defaults:
+  env: {}
+  # Names only. DATABASE_URL is written by the pipeline; agneta has no other secret yet.
+  secrets:
+    - DATABASE_URL
+  shared: []
+  databases:
+    # pgvector for the retrieval that comes later. pg17, not pg18: Dokploy mounts the volume where only
+    # Postgres 17 and older keep their data, so a pg18 image refuses to start (agneta#7).
+    postgres:
+      image: pgvector/pgvector:pg17
+
+environments:
+  # Sign-in is on (AUTH_DISABLED is never set), through the fake sign-in page instead of identity-service:
+  # anyone with the URL can sign in as a synthetic @example.com person. Fine for staging, whose reports are
+  # synthetic; never real interviews here (Linear IT-88).
+  staging:
+    env:
+      IDENTITY_FAKE: "true"
+      AUTH_ALLOWED_EMAIL_DOMAIN: example.com
+      # Where Claude reaches agneta, no trailing slash.
+      PUBLIC_URL: https://agneta-staging.kthais.com
+    domains:
+      agneta-staging.kthais.com: {port: 8000}
+  # No domain and never deployed until agneta signs in through identity-service: without IDENTITY_FAKE
+  # the app refuses to start, and the fake never runs in production.
+  production: {}
