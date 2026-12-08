@@ -16,11 +16,12 @@ defaults:
       image: pgvector/pgvector:pg17
 
 environments:
-  # Sign-in is on (AUTH_DISABLED is never set), through the fake sign-in page instead of identity-service:
+  # Sign-in is on, through the fake sign-in page instead of identity-service:
   # anyone with the URL can sign in as a synthetic @example.com person. Fine for staging, whose reports are
   # synthetic; never real interviews here (Linear IT-88).
   staging:
     env:
+      AUTH_DISABLED: "false"
       IDENTITY_FAKE: "true"
       AUTH_ALLOWED_EMAIL_DOMAIN: example.com
       # Where Claude reaches agneta, no trailing slash.
