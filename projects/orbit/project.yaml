@@ -1,0 +1,30 @@
+# orbit: the growth team's member dashboards. One image: the Go API under /api, the React frontend on
+# every other path. Member data comes from luma-service, on dokploy-network.
+repo: kthaisociety/orbit
+
+# For every environment unless it says otherwise.
+defaults:
+  env:
+    GIN_MODE: release
+  # Names only. Values in OpenBao at secret/orbit/<environment>. The Google sign-in clients are
+  # orbit-staging and orbit-production in the kthais-orbit Google Cloud project
+  # (kthaisociety/infrastructure, docs/gcp.md). Never DEV_USER_EMAIL: it signs every request in as one user.
+  secrets:
+    - DATABASE_URL
+    - GOOGLE_CLIENT_ID
+    - GOOGLE_CLIENT_SECRET
+  # Values in OpenBao at secret/shared/<environment>, which every project can read.
+  shared:
+    - LUMA_SERVICE_SECRET
+  databases:
+    postgres: {}
+
+# LUMA_SERVICE_URL, http://<luma-service's app in the same environment>:8000, follows once luma-service's
+# apps exist (Linear IT-87).
+environments:
+  staging:
+    domains:
+      orbit-staging.kthais.com: {port: 8000}
+  production:
+    domains:
+      orbit.kthais.com: {port: 8000}
