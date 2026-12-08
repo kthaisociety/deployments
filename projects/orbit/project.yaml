@@ -6,25 +6,47 @@ repo: kthaisociety/orbit
 defaults:
   env:
     GIN_MODE: release
-  # Names only. Values in OpenBao at secret/orbit/<environment>. The Google sign-in clients are
-  # orbit-staging and orbit-production in the kthais-orbit Google Cloud project
-  # (kthaisociety/infrastructure, docs/gcp.md). Never DEV_USER_EMAIL: it signs every request in as one user.
+    # Google sign-in until Orbit moves to identity-service. The clients are orbit-staging and
+    # orbit-production in the kthais-orbit Google Cloud project (kthaisociety/infrastructure, docs/gcp.md).
+    OIDC_PROVIDER: google
+    SIGN_IN_DOMAIN: kthais.com
+  # Names only. Values in OpenBao at secret/orbit/<environment>. Never DEV_USER_EMAIL: it signs every
+  # request in as one user, and the app refuses it outside APP_ENV=local.
+  # - ORBIT_ALLOWED_EMAILS: who may use Orbit. ORBIT_SYNC_EMAILS: who may also refresh the Luma tags.
+  #   Comma-separated emails, in OpenBao rather than here so members' addresses stay out of this repo.
+  # - LUMA_SERVICE_WRITE_SECRET: the same value as luma-service's, in each environment. Only these two
+  #   projects hold it (luma-service's ADR 0003), so it isn't shared: change both together.
   secrets:
     - DATABASE_URL
-    - GOOGLE_CLIENT_ID
-    - GOOGLE_CLIENT_SECRET
+    - OIDC_CLIENT_ID
+    - OIDC_CLIENT_SECRET
+    - SESSION_ENCRYPTION_KEY
+    - ORBIT_ALLOWED_EMAILS
+    - ORBIT_SYNC_EMAILS
+    - LUMA_SERVICE_WRITE_SECRET
   # Values in OpenBao at secret/shared/<environment>, which every project can read.
   shared:
     - LUMA_SERVICE_SECRET
   databases:
     postgres: {}
 
+# SYNC_MODE apply writes Luma tags through luma-service (which also needs LUMA_TAG_WRITES_ENABLED); dry-run
+# only works them out. Staging writes to a test calendar. Production stays dry-run until staging's writes
+# are checked (Linear IT-87): turning it on is a reviewed change here, together with luma-service's.
 # LUMA_SERVICE_URL, http://<luma-service's app in the same environment>:8000, follows once luma-service's
-# apps exist (Linear IT-87).
+# apps exist (IT-87).
 environments:
   staging:
+    env:
+      APP_ENV: staging
+      PUBLIC_URL: https://orbit-staging.kthais.com
+      SYNC_MODE: apply
     domains:
       orbit-staging.kthais.com: {port: 8000}
   production:
+    env:
+      APP_ENV: production
+      PUBLIC_URL: https://orbit.kthais.com
+      SYNC_MODE: dry-run
     domains:
       orbit.kthais.com: {port: 8000}
