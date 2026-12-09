@@ -8,13 +8,17 @@ defaults:
   env:
     GIN_MODE: release
   # Names only. Values in OpenBao at secret/luma-service/<environment>.
-  # - LUMA_API_KEY: staging's is a test calendar's, never the real one: the service writes member tags to
-  #   whatever calendar its key belongs to (Linear IT-87).
+  # - LUMA_API_KEY: production's is the real calendar's. Staging's is the placeholder unused-mock: staging
+  #   runs on the in-process Luma mock (LUMA_UPSTREAM below), which never reads it. It's listed for both
+  #   because secrets apply to every environment, and a deploy fails on a listed name with no value.
+  # - LUMA_COMMUNITY_TIER_ID: the Community tier. Production's is the real calendar's; staging's must be
+  #   calmemtier-mock-community, the mock's only tier.
   # - LUMA_SERVICE_WRITE_SECRET: the same value as orbit's, in each environment. Only these two projects
   #   hold it (ADR 0003 in the repo), so it isn't shared: change both together.
   secrets:
     - DATABASE_URL
     - LUMA_API_KEY
+    - LUMA_COMMUNITY_TIER_ID
     - LUMA_SERVICE_WRITE_SECRET
   # Values in OpenBao at secret/shared/<environment>, which every project can read.
   shared:
@@ -22,15 +26,20 @@ defaults:
   databases:
     postgres: {}
 
-# LUMA_TAG_WRITES_ENABLED switches tag writes on (ADR 0003). Staging writes to a test calendar. Production
-# stays off until staging's writes are checked (IT-87): turning it on is a reviewed change here, together
-# with orbit's SYNC_MODE.
-# LUMA_COMMUNITY_TIER_ID is the Community tier of each environment's calendar, so it's per environment.
-# Not added yet: the staging calendar and the production key are still being set up (IT-87).
+# LUMA_UPSTREAM mock serves a made-up calendar from inside the service and never reaches Luma (ADR 0004).
+# It's refused with APP_ENV production, and real is the default, so production can't end up on the mock.
+# Its data resets on every start, so a redeploy resets staging.
+# LUMA_TAG_WRITES_ENABLED switches tag writes on (ADR 0003): on for staging, which only writes to the mock.
+# Production stays off until the writes are checked (Linear IT-87): turning it on is a reviewed change here,
+# together with orbit's SYNC_MODE.
 environments:
   staging:
     env:
+      APP_ENV: staging
+      LUMA_UPSTREAM: mock
       LUMA_TAG_WRITES_ENABLED: "true"
   production:
     env:
+      APP_ENV: production
+      LUMA_UPSTREAM: real
       LUMA_TAG_WRITES_ENABLED: "false"
