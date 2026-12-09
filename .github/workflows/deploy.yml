@@ -27,6 +27,7 @@ on:
           - identity-service
           - kth-course-community
           - lucid
+          - luma-service
           - onboarding-service
           - pyrmit-frontend
           - pyrmit-backend
