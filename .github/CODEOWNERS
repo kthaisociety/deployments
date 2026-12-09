@@ -1,5 +1,6 @@
 # Code owners must approve every PR (ruleset: require code owner review).
 # The last matching pattern wins.
-# Two named reviewers, not the whole platform-engineers team, so each review request goes to someone
-# who'll act on it. Each reviews the other's PRs.
-* @sammosios @pspanoudakis
+# The platform-engineers team owns this repo. Its review assignment picks one
+# member per PR (load balanced, without notifying the whole team), so each
+# request goes to a named person; anyone else on the team can approve too.
+* @kthaisociety/platform-engineers
