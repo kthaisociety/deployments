@@ -1,4 +1,4 @@
 # The image each environment runs, <image>:<tag>@sha256:<digest>. Written by deploy.yml; edit by hand
 # only to roll back (revert its commit). null: not deployed yet.
-staging: null
+staging: ghcr.io/kthaisociety/agneta:sha-39aa2c6@sha256:8b08d61a5434a8e47af606aa35c968ef859ea3e4e1aff5cfbefd3b073a295ac7
 production: null
