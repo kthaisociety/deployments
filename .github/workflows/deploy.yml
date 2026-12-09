@@ -27,10 +27,12 @@ on:
           - identity-service
           - kth-course-community
           - lucid
+          - luma-service
           - onboarding-service
           - pyrmit-frontend
           - pyrmit-backend
           - agneta
+          - orbit
       environment:
         description: Environment.
         required: true
