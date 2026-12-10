@@ -1,4 +1,4 @@
 # The image each environment runs, <image>:<tag>@sha256:<digest>. Written by deploy.yml; edit by hand
 # only to roll back (revert its commit). null: not deployed yet.
-staging: ghcr.io/kthaisociety/luma-service:sha-f675f66@sha256:bd172f3cff36dff04845ce8d8a7f2bc1055238db9dc204a8640e1f4f7f41a4b3
+staging: ghcr.io/kthaisociety/luma-service:sha-b0e665c@sha256:9675f945c57bdfe46a32ff2bdf4dd4172081dbc1dd173442bf99ef71a01824a3
 production: null
