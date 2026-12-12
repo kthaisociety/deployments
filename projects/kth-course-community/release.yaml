@@ -1,4 +1,4 @@
 # The image each environment runs, <image>:<tag>@sha256:<digest>. Written by deploy.yml; edit by hand
 # only to roll back (revert its commit). null: not deployed yet.
-staging: ghcr.io/kthaisociety/kth-course-community:sha-daf06b1@sha256:e91c6d607e7823227c9efc964533cb63731d039345330f0a6a8072d907f572f6
+staging: ghcr.io/kthaisociety/kth-course-community:sha-803a15b@sha256:32118694267ae784b71a413a18d5e63ca75ede90c90a32aac7d9ec9fe21d0c13
 production: ghcr.io/kthaisociety/kth-course-community:1.1.0@sha256:f8f3d65f4e68dd76fd454c55b1492c5514f3ac7b513a8f5564432ea8137ca61e
