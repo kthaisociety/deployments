@@ -29,9 +29,9 @@ defaults:
 # LUMA_UPSTREAM mock serves a made-up calendar from inside the service and never reaches Luma (ADR 0004).
 # It's refused with APP_ENV production, and real is the default, so production can't end up on the mock.
 # Its data resets on every start, so a redeploy resets staging.
-# LUMA_TAG_WRITES_ENABLED switches tag writes on (ADR 0003): on for staging, which only writes to the mock.
-# Production stays off until the writes are checked (Linear IT-87): turning it on is a reviewed change here,
-# together with orbit's SYNC_MODE.
+# LUMA_TAG_WRITES_ENABLED switches tag writes on (ADR 0003). On in both: staging writes only to the mock,
+# production to the real calendar. Turning production off again is a reviewed change here, together with
+# orbit's SYNC_MODE.
 environments:
   staging:
     env:
@@ -42,4 +42,4 @@ environments:
     env:
       APP_ENV: production
       LUMA_UPSTREAM: real
-      LUMA_TAG_WRITES_ENABLED: "false"
+      LUMA_TAG_WRITES_ENABLED: "true"

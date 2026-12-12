@@ -32,8 +32,8 @@ defaults:
     postgres: {}
 
 # SYNC_MODE apply writes Luma tags through luma-service (which also needs LUMA_TAG_WRITES_ENABLED); dry-run
-# only works them out. Staging writes to a test calendar. Production stays dry-run until staging's writes
-# are checked (Linear IT-87): turning it on is a reviewed change here, together with luma-service's.
+# only works them out. Apply in both: staging writes to luma-service's mock, production to the real
+# calendar. Going back to dry-run is a reviewed change here, together with luma-service's.
 # LUMA_SERVICE_URL is luma-service's app in the same environment, reached by its container name on
 # dokploy-network (no domain: luma-service is internal only). The name is <project>-<environment>-<6 random
 # characters>: Dokploy adds the suffix when it creates the app, so it can't be known in advance and isn't
@@ -52,7 +52,7 @@ environments:
     env:
       APP_ENV: production
       PUBLIC_URL: https://orbit.kthais.com
-      SYNC_MODE: dry-run
+      SYNC_MODE: apply
       LUMA_SERVICE_URL: http://luma-service-production-nccgze:8000
     domains:
       orbit.kthais.com: {port: 8000}
