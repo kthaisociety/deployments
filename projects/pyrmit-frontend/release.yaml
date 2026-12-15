@@ -1,4 +1,4 @@
 # The image each environment runs, <image>:<tag>@sha256:<digest>. Written by deploy.yml; edit by hand
 # only to roll back (revert its commit). null: not deployed yet.
-staging: ghcr.io/kthaisociety/pyrmit:sha-b127fbf@sha256:6effb23febe67aa0f5c7f649933a7deda774a514fdab91841d81ac48f5a123dc
+staging: ghcr.io/kthaisociety/pyrmit:sha-01643f3@sha256:d3df00737f76a64d8d6352b48baa6ee733996cd0d5a5ba708b574d32d0c0d658
 production: null
