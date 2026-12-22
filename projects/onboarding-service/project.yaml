@@ -12,13 +12,15 @@ defaults:
     GIN_MODE: release
   # Names only. Values in OpenBao at secret/onboarding-service/<environment>.
   secrets:
+    - DATABASE_URL
     - MATTERMOST_BOT_TOKEN
     - GOOGLE_ADMIN_SERVICE_ACCOUNT_JSON
   # Values in OpenBao at secret/shared/<environment>, which every project can read.
   shared:
     - ONBOARDING_SERVICE_SECRET
-  databases: {}
-  # SQLite.
+  databases:
+    postgres: {}
+  # The old SQLite file, imported into Postgres on the first start (IT-147). Removed after that.
   volumes:
     /data: data
 
