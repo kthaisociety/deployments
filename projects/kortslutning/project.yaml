@@ -32,9 +32,11 @@ environments:
       app-staging.ktha.is: {port: 3000}
       staging.ktha.is: {port: 3000}
       www.staging.ktha.is: {port: 3000}
-  # No domains until the switchover: the app made by hand in Dokploy still serves ktha.is, www.ktha.is and
-  # app.ktha.is, and a host must never be on two apps at once (Linear IT-150).
   production:
     env:
       APP_URL: https://app.ktha.is
       SHORT_URL: https://ktha.is
+    domains:
+      app.ktha.is: {port: 3000}
+      ktha.is: {port: 3000}
+      www.ktha.is: {port: 3000}
