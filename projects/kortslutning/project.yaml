@@ -1,0 +1,40 @@
+# kortslutning: KTHAIS's URL shortener. One image, two kinds of host: the short links (public) and the
+# dashboard where kthais.com accounts manage them. The app tells them apart by the Host header, so
+# SHORT_URL and APP_URL must match the domains below. Migrations run when it starts.
+repo: kthaisociety/kortslutning
+
+# For every environment unless it says otherwise. NODE_ENV, PORT and HOSTNAME come from the Dockerfile.
+defaults:
+  env:
+    # Where a short host sends visitors who give no slug.
+    ROOT_REDIRECT_URL: https://kthais.com
+  # Names only. Values in OpenBao at secret/kortslutning/<environment>; DATABASE_URL is written by the
+  # pipeline under .../database/.
+  secrets:
+    - DATABASE_URL
+    - BETTER_AUTH_SECRET
+    # Its own Google sign-in client per environment, for kthais.com accounts only. The callback is
+    # APP_URL/api/auth/callback/google.
+    - GOOGLE_CLIENT_ID
+    - GOOGLE_CLIENT_SECRET
+  shared: []
+  databases:
+    # 18, like the database it's copied from: the default is 17.
+    postgres:
+      image: postgres:18-alpine
+
+environments:
+  staging:
+    env:
+      APP_URL: https://app-staging.ktha.is
+      SHORT_URL: https://staging.ktha.is
+    domains:
+      app-staging.ktha.is: {port: 3000}
+      staging.ktha.is: {port: 3000}
+      www.staging.ktha.is: {port: 3000}
+  # No domains until the switchover: the app made by hand in Dokploy still serves ktha.is, www.ktha.is and
+  # app.ktha.is, and a host must never be on two apps at once (Linear IT-150).
+  production:
+    env:
+      APP_URL: https://app.ktha.is
+      SHORT_URL: https://ktha.is

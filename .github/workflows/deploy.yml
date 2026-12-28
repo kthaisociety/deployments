@@ -33,6 +33,7 @@ on:
           - pyrmit-backend
           - agneta
           - orbit
+          - kortslutning
       environment:
         description: Environment.
         required: true
